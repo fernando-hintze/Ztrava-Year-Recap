@@ -491,6 +491,18 @@ class Handler(BaseHTTPRequestHandler):
             self.rfile.read(2)  # CRLF
 
 
+def check_pipeline_env() -> bool:
+    """Aviso claro si al intérprete del pipeline le falta reverse_geocoder."""
+    try:
+        subprocess.run([PIPELINE_PY, "-c", "import reverse_geocoder"],
+                       check=True, capture_output=True, timeout=60)
+        return True
+    except Exception:  # noqa: BLE001
+        print("  ! Falta la dependencia del pipeline: pip install -r requirements.txt")
+        print(f"    (intérprete usado: {PIPELINE_PY})")
+        return False
+
+
 def lan_ip() -> str:
     s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     try:
@@ -510,6 +522,7 @@ def main() -> None:
 
     startup_sweep()
     threading.Thread(target=cleanup_loop, daemon=True).start()
+    check_pipeline_env()
 
     httpd = ThreadingHTTPServer((args.host, args.port), Handler)
     httpd.daemon_threads = True

@@ -62,7 +62,7 @@ tiempo de ejecución**.
 ### Docker (recomendado)
 
 ```bash
-git clone https://github.com/<tu-usuario>/Ztrava-Year-Recap.git
+git clone https://github.com/fernando-hintze/Ztrava-Year-Recap.git
 cd Ztrava-Year-Recap
 docker compose up -d --build
 ```
