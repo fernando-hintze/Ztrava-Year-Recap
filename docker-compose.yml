@@ -1,0 +1,16 @@
+services:
+  ztrava:
+    build: .
+    image: ztrava-year-recap
+    container_name: ztrava-year-recap
+    ports:
+      - "8099:8099"
+    environment:
+      # las sesiones (los datos ya procesados del usuario) viven aquí
+      WRAPPED_SESSIONS: /data/sessions
+    volumes:
+      - ztrava-sessions:/data/sessions
+    restart: unless-stopped
+
+volumes:
+  ztrava-sessions:

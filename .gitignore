@@ -1,0 +1,15 @@
+# entorno y salidas locales
+.venv/
+__pycache__/
+*.pyc
+*.log
+
+# datos de usuario: nunca al repo
+sessions/
+raw/
+export.zip
+*.zip
+
+# sistema
+.DS_Store
+Thumbs.db

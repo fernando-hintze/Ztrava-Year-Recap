@@ -1,0 +1,3 @@
+# único requisito real: geocodificación offline de los puntos GPS
+# (arrastra numpy y scipy)
+reverse_geocoder==1.5.1
